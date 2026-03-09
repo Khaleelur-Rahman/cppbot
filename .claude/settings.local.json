@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.venv/bin/pip install -q --upgrade pip)",
+      "Bash(.venv/bin/pip install -q hatchling)",
+      "Bash(.venv/bin/pip install -q -e \".[dev]\")",
+      "Bash(.venv/bin/pytest tests/ -v)",
+      "Bash(.venv/bin/pytest tests/test_html_sanitiser.py -v)",
+      "Bash(.venv/bin/pytest tests/ -v --tb=short)",
+      "Bash(python3 -m pytest tests/test_html_sanitiser.py tests/test_markdown_to_html.py -v)",
+      "Bash(source .venv/bin/activate)",
+      "Bash(python -m pytest tests/test_html_sanitiser.py tests/test_markdown_to_html.py -v)",
+      "Bash(python -c \":*)",
+      "Bash(python -m pytest tests/ -v --tb=short)",
+      "Bash(python -m pytest tests/ -q)",
+      "Bash(python -c \"from app.config import load_config; from app.lesson_generator import LessonGenerator; from app.scheduler import start_scheduler; print\\(''imports OK''\\)\")"
+    ]
+  }
+}

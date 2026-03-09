@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  cppbot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+    # On Linux servers, add this so containers can reach the host's Ollama process.
+    # Set OLLAMA_BASE_URL=http://host.docker.internal:11434 in your .env.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # Log rotation at the Docker daemon level
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
